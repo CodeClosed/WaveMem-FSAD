@@ -1,0 +1,142 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--surface-ground);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--accent-primary-soft);
+    color: var(--ink-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+
+  input,
+  select,
+  button,
+  textarea {
+    font-family: inherit;
+  }
+
+  /* Custom restrained scrollbars aligned to palette */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--border-strong);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--border-registration);
+  }
+}
+
+.tabular-nums-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.registration-frame {
+  border: 1px solid var(--border-hairline);
+  background-color: var(--surface-plate);
+  border-radius: var(--radius-md);
+}
+
+.plate-grid-bg {
+  background-color: var(--surface-subtle);
+  background-image:
+    linear-gradient(to right, rgba(34, 81, 168, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 81, 168, 0.06) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Native accessible range input themed to Swiss Optical Atlas */
+input[type="range"].wm-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border-hairline);
+  cursor: pointer;
+}
+
+input[type="range"].wm-slider:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input[type="range"].wm-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--accent-primary);
+  border: 2px solid var(--surface-plate);
+  box-shadow: 0 1px 3px rgba(17, 24, 39, 0.28);
+  transition: transform var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard);
+}
+
+input[type="range"].wm-slider::-webkit-slider-thumb:hover {
+  background: var(--accent-primary-hover);
+  transform: scale(1.08);
+}
+
+input[type="range"].wm-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--accent-primary);
+  border: 2px solid var(--surface-plate);
+  box-shadow: 0 1px 3px rgba(17, 24, 39, 0.28);
+  transition: transform var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard);
+}
+
+input[type="range"].wm-slider:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

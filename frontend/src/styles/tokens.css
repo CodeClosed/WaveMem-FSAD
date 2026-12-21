@@ -1,0 +1,79 @@
+/* Design tokens for WaveMem-FSAD Workbench — Swiss Optical Atlas (Operate mode) */
+:root {
+  /* Shell & Surfaces */
+  --surface-shell: #162235;
+  --surface-shell-deep: #0e1726;
+  --surface-shell-hover: #21324d;
+  --surface-shell-border: #2a3b56;
+  --surface-ground: #f3f5f8;
+  --surface-plate: #ffffff;
+  --surface-subtle: #edf1f6;
+  --surface-inset: #f8fafc;
+
+  /* Borders & Rules */
+  --border-hairline: #d5dce6;
+  --border-strong: #b8c4d4;
+  --border-registration: #94a3b8;
+
+  /* Ink Hierarchy */
+  --ink-primary: #111827;
+  --ink-secondary: #334155;
+  --ink-muted: #526074;
+  --ink-on-shell: #f8fafc;
+  --ink-on-shell-muted: #b9c6da;
+
+  /* Brand & Accent */
+  --accent-primary: #2251a8;
+  --accent-primary-hover: #1b4188;
+  --accent-primary-soft: #e8effc;
+  --accent-primary-ring: rgba(34, 81, 168, 0.35);
+
+  /* Semantic Status (WCAG AA on white & tinted surfaces) */
+  --status-normal: #0f7a5a;
+  --status-normal-soft: #e6f4ef;
+  --status-normal-border: #9ad1bf;
+  --status-anomaly: #c4322b;
+  --status-anomaly-soft: #fbeae9;
+  --status-anomaly-border: #eab3b0;
+  --status-warning: #a14b07;
+  --status-warning-soft: #fef3e6;
+  --status-warning-border: #f0c99d;
+  --status-info: #1d4ed8;
+  --status-info-soft: #e8effc;
+  --status-info-border: #aec5f2;
+
+  /* Data series palette */
+  --series-wavemem: #2251a8;
+  --series-spatial: #475569;
+  --series-raw-dwt: #0f7a5a;
+  --series-analytical: #a14b07;
+  --series-kcenter: #7c3aed;
+  --series-patchcore: #b91c1c;
+
+  /* Typography (local-first system stack; no external font CDN required) */
+  --font-sans: "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  /* Fixed rem scale (Operate mode) */
+  --text-xs: 0.6875rem;   /* 11px */
+  --text-sm: 0.75rem;     /* 12px */
+  --text-base: 0.8125rem; /* 13px */
+  --text-md: 0.875rem;    /* 14px */
+  --text-lg: 1rem;        /* 16px */
+  --text-xl: 1.25rem;     /* 20px */
+  --text-2xl: 1.5rem;     /* 24px */
+
+  /* Radii & Spacing */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+
+  /* Shadows (single restrained elevation) */
+  --shadow-focus: 0 0 0 3px var(--accent-primary-ring);
+  --shadow-popover: 0 6px 20px rgba(17, 24, 39, 0.12);
+}

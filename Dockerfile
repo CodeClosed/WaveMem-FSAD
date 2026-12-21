@@ -27,6 +27,7 @@ RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu 
 RUN pip install --no-cache-dir \
     "timm>=1.0.0" \
     "numpy>=1.26.0" \
+    "pandas>=2.2.0" \
     "scipy>=1.12.0" \
     "scikit-learn>=1.4.0" \
     "pyyaml>=6.0.1" \

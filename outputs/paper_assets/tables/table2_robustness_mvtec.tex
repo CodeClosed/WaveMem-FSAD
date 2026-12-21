@@ -1,0 +1,42 @@
+\begin{table}[t]
+\centering
+\caption{Illumination and sensor-noise robustness stress test on MVTec AD v1 ($K=5$, seed 0, coreset ratio $r=0.15$). Best per corruption is in \textbf{bold}.}
+\label{tab:robustness_mvtec}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+Corruption & Method & I-AUROC (\%) & P-AUROC (\%) & AU-PRO$_{0.30}$ (\%) & AU-PRO$_{0.05}$ (\%) \\
+\midrule
+Clean & Spatial Only & 90.37 & 93.31 & 83.68 & 61.47 \\
+ & Raw DWT & 89.51 & 96.08 & 87.76 & 65.09 \\
+ & Analytical Gate & 90.54 & \textbf{96.12} & \textbf{87.78} & \textbf{65.20} \\
+ & WaveMem-FSAD (Ours) & \textbf{90.97} & 95.69 & 86.71 & 65.09 \\
+\midrule
+Gamma dark & Spatial Only & \textbf{89.50} & 92.83 & 82.30 & 59.16 \\
+ & Raw DWT & 82.83 & \textbf{94.97} & \textbf{86.54} & \textbf{59.74} \\
+ & Analytical Gate & 84.41 & 94.02 & 84.79 & 58.24 \\
+ & WaveMem-FSAD (Ours) & 86.39 & 93.93 & 82.63 & 58.36 \\
+\midrule
+Vignette & Spatial Only & 77.32 & 79.25 & 58.06 & 36.34 \\
+ & Raw DWT & 78.25 & \textbf{85.30} & \textbf{62.45} & 35.05 \\
+ & Analytical Gate & 74.62 & 84.29 & 59.66 & 31.08 \\
+ & WaveMem-FSAD (Ours) & \textbf{79.49} & 84.14 & 62.28 & \textbf{36.70} \\
+\midrule
+Gaussian high & Spatial Only & \textbf{87.36} & \textbf{90.42} & \textbf{77.18} & \textbf{53.74} \\
+ & Raw DWT & 77.89 & 74.60 & 56.41 & 35.63 \\
+ & Analytical Gate & 80.76 & 75.94 & 56.99 & 37.19 \\
+ & WaveMem-FSAD (Ours) & 84.17 & 86.24 & 68.82 & 43.31 \\
+\midrule
+Impulse high & Spatial Only & \textbf{80.67} & \textbf{90.19} & \textbf{71.70} & \textbf{42.56} \\
+ & Raw DWT & 69.07 & 73.42 & 52.01 & 28.60 \\
+ & Analytical Gate & 70.15 & 75.64 & 54.16 & 30.52 \\
+ & WaveMem-FSAD (Ours) & 76.96 & 85.55 & 63.22 & 35.73 \\
+\midrule
+Mixed light + noise & Spatial Only & \textbf{77.81} & \textbf{83.05} & \textbf{61.64} & \textbf{36.59} \\
+ & Raw DWT & 58.02 & 61.05 & 25.39 & 7.08 \\
+ & Analytical Gate & 58.81 & 63.27 & 27.27 & 6.76 \\
+ & WaveMem-FSAD (Ours) & 71.55 & 77.04 & 48.69 & 24.41 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

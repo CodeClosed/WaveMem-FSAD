@@ -1,0 +1,59 @@
+presets:
+  spatial_only:
+    gate:
+      mode: disabled
+    memory:
+      strategy: kcenter
+    scoring:
+      freq_alpha: 0.0
+      adaptive_alpha: false
+
+  raw_dwt:
+    gate:
+      mode: raw
+    memory:
+      strategy: kcenter
+    scoring:
+      freq_alpha: 0.35
+      adaptive_alpha: false
+
+  analytical_gate:
+    gate:
+      mode: analytical
+    memory:
+      strategy: kcenter
+    scoring:
+      freq_alpha: 0.35
+      adaptive_alpha: false
+
+  mrfag_kcenter:
+    gate:
+      mode: learned
+    memory:
+      strategy: kcenter
+    scoring:
+      freq_alpha: 0.35
+      adaptive_alpha: false
+
+  full_wavemem:
+    gate:
+      mode: learned
+    memory:
+      strategy: se_coreset
+    scoring:
+      freq_alpha: 0.35
+      adaptive_alpha: true
+
+  patchcore_wrn50:
+    backbone:
+      name: wide_resnet50_2
+      layers: [2, 3]
+      instance_center: false
+    gate:
+      mode: disabled
+    memory:
+      strategy: kcenter
+      coreset_ratio: 0.15
+    scoring:
+      freq_alpha: 0.0
+      adaptive_alpha: false

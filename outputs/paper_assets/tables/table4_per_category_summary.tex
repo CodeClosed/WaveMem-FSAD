@@ -1,0 +1,49 @@
+\begin{table}[t]
+\centering
+\caption{Per-category performance of WaveMem-FSAD (\texttt{full\_wavemem}, $K=5$, seed 0, 1.78 MB/category) across all 35 industrial categories.}
+\label{tab:per_category}
+\small
+\begin{tabular}{llccccc}
+\toprule
+Dataset & Category & I-AUROC (\%) & P-AUROC (\%) & AU-PRO$_{0.05}$ (\%) & Top Band & Gate Weight \\
+\midrule
+MVTec v1 & bottle & 100.00 & 98.42 & 80.26 & HH2 & 0.573 \\
+MVTec v1 & cable & 77.12 & 96.69 & 53.72 & LH2 & 0.681 \\
+MVTec v1 & capsule & 74.83 & 96.73 & 53.52 & LH2 & 0.817 \\
+MVTec v1 & carpet & 100.00 & 99.60 & 89.09 & HH1 & 0.522 \\
+MVTec v1 & grid & 100.00 & 99.24 & 81.11 & HH2 & 0.801 \\
+MVTec v1 & hazelnut & 93.54 & 99.07 & 70.93 & LL2 & 0.587 \\
+MVTec v1 & leather & 99.97 & 99.42 & 87.64 & LH2 & 0.748 \\
+MVTec v1 & metal\_nut & 99.90 & 96.71 & 68.28 & LL2 & 0.579 \\
+MVTec v1 & pill & 95.53 & 92.13 & 74.53 & HH2 & 0.764 \\
+MVTec v1 & screw & 53.33 & 82.54 & 11.64 & LL2 & 0.772 \\
+MVTec v1 & tile & 100.00 & 98.12 & 71.69 & HH2 & 0.789 \\
+MVTec v1 & toothbrush & 89.17 & 96.52 & 37.83 & LL2 & 0.398 \\
+MVTec v1 & transistor & 86.21 & 90.70 & 53.16 & LL2 & 0.598 \\
+MVTec v1 & wood & 99.39 & 94.60 & 79.84 & HL2 & 0.793 \\
+MVTec v1 & zipper & 95.54 & 94.80 & 63.04 & HL2 & 0.803 \\
+\midrule
+MVTec 2 & can & 58.70 & 82.85 & 10.06 & HL2 & 0.574 \\
+MVTec 2 & fabric & 59.55 & 93.76 & 5.00 & LL2 & 0.562 \\
+MVTec 2 & fruit\_jelly & 88.83 & 80.13 & 12.03 & HH1 & 0.722 \\
+MVTec 2 & rice & 79.42 & 90.68 & 43.28 & HH2 & 0.781 \\
+MVTec 2 & sheet\_metal & 60.65 & 73.03 & 11.48 & LH2 & 0.637 \\
+MVTec 2 & vial & 59.46 & 80.59 & 0.98 & LL2 & 0.740 \\
+MVTec 2 & wallplugs & 33.93 & 57.21 & 0.55 & LH2 & 0.561 \\
+MVTec 2 & walnuts & 82.48 & 94.35 & 14.81 & LL2 & 0.493 \\
+\midrule
+VisA & candle & 84.01 & 97.03 & 79.96 & LL2 & 0.453 \\
+VisA & capsules & 79.15 & 96.93 & 45.49 & LL2 & 0.588 \\
+VisA & cashew & 80.00 & 98.82 & 39.78 & LH2 & 0.572 \\
+VisA & chewinggum & 90.62 & 96.76 & 43.34 & LH2 & 0.589 \\
+VisA & fryum & 84.10 & 89.83 & 26.93 & LL2 & 0.558 \\
+VisA & macaroni1 & 64.83 & 85.73 & 29.42 & LL2 & 0.374 \\
+VisA & macaroni2 & 52.97 & 84.83 & 9.65 & LL2 & 0.454 \\
+VisA & pcb1 & 78.59 & 96.27 & 54.04 & HH2 & 0.563 \\
+VisA & pcb2 & 65.31 & 94.91 & 46.11 & LL2 & 0.503 \\
+VisA & pcb3 & 72.94 & 95.62 & 19.91 & LL2 & 0.441 \\
+VisA & pcb4 & 84.02 & 91.08 & 21.20 & LL2 & 0.396 \\
+VisA & pipe\_fryum & 75.94 & 97.91 & 53.01 & HH2 & 0.816 \\
+\bottomrule
+\end{tabular}
+\end{table}

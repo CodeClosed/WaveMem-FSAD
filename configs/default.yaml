@@ -1,0 +1,50 @@
+seed: 0
+image_size: 448
+device: auto
+
+backbone:
+  name: vit_small_patch14_dinov2.lvd142m
+  layers: [4, 8, 12]
+  pretrained: true
+  instance_center: true
+  spatial_pool_kernel: 3
+
+wavelet:
+  wavelet_type: haar
+  levels: 2
+  use_ycbcr: true
+  ll_lcn_kernel: 5
+
+gate:
+  mode: learned
+  hidden_dim: 9
+  calibration_steps: 40
+  calibration_lr: 0.002
+  weight_decay: 0.0001
+  views_per_step: 4
+  lambda_var: 0.4
+  lambda_cons: 0.5
+  lambda_gate: 0.05
+  lambda_prior: 0.25
+  var_target: 0.20
+  gate_target: 0.5
+
+memory:
+  strategy: se_coreset
+  coreset_ratio: 0.15
+  min_patches: 128
+  max_patches: 2048
+  entropy_weight: 0.25
+  fp16: true
+  knn_k: 3
+  chunk_size: 1024
+
+scoring:
+  freq_alpha: 0.35
+  adaptive_alpha: true
+  alpha_min: 0.15
+  alpha_max: 0.45
+  gaussian_sigma: 4.0
+  image_top_q: 0.01
+  min_top_patches: 3
+  min_std: 0.0001

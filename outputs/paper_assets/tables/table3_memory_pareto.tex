@@ -1,0 +1,40 @@
+\begin{table*}[t]
+\centering
+\caption{Memory--accuracy--speed Pareto sweep ($K=5$, seed 0, \texttt{clean}).}
+\label{tab:memory_pareto}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccccc}
+\toprule
+Dataset & Method & Ratio $r$ & RAM (MB) & I-AUROC (\%) & P-AUROC (\%) & AU-PRO$_{0.30}$ (\%) & AU-PRO$_{0.05}$ (\%) & FPS \\
+\midrule
+MVTec AD v1 & WaveMem-FSAD (Ours) & 0.05 & 0.59 & 89.02 & 94.04 & 81.73 & 58.67 & 82.1 \\
+ & WaveMem-FSAD (Ours) & 0.10 & 1.19 & 89.99 & 94.88 & 84.21 & 61.83 & 67.4 \\
+ & WaveMem-FSAD (Ours) & 0.15 & 1.78 & 90.97 & 95.69 & 86.71 & 65.09 & 57.3 \\
+ & WaveMem-FSAD (Ours) & 0.25 & 2.97 & 91.27 & 95.83 & 87.36 & 65.76 & 45.2 \\
+ & WaveMem-FSAD (Ours) & 0.50 & 5.93 & 92.46 & 95.76 & 87.90 & 67.16 & 28.7 \\
+ & WaveMem-FSAD (Ours) & 1.00 & 11.87 & 92.57 & 94.26 & 85.96 & 65.86 & 16.6 \\
+\cmidrule(lr){2-9}
+ & MR-FAG + k-Center & 0.05 & 0.59 & 88.30 & 94.26 & 82.18 & 57.87 & 83.3 \\
+ & MR-FAG + k-Center & 0.10 & 1.19 & 89.76 & 95.51 & 85.82 & 62.59 & 68.1 \\
+ & MR-FAG + k-Center & 0.15 & 1.78 & 90.27 & 96.15 & 87.54 & 64.76 & 57.3 \\
+ & MR-FAG + k-Center & 0.25 & 2.97 & 90.48 & 96.31 & 88.22 & 65.55 & 44.8 \\
+ & MR-FAG + k-Center & 0.50 & 5.93 & 92.35 & 96.44 & 88.99 & 67.58 & 28.2 \\
+ & MR-FAG + k-Center & 1.00 & 11.87 & 92.64 & 94.81 & 86.54 & 65.85 & 16.4 \\
+\midrule
+MVTec AD 2 & WaveMem-FSAD (Ours) & 0.05 & 0.59 & 62.64 & 76.60 & 33.87 & 11.69 & 84.0 \\
+ & WaveMem-FSAD (Ours) & 0.10 & 1.19 & 63.81 & 79.11 & 36.15 & 11.39 & 69.4 \\
+ & WaveMem-FSAD (Ours) & 0.15 & 1.78 & 65.38 & 81.58 & 39.62 & 12.27 & 58.7 \\
+ & WaveMem-FSAD (Ours) & 0.25 & 2.97 & 66.42 & 84.15 & 44.17 & 13.65 & 45.8 \\
+ & WaveMem-FSAD (Ours) & 0.50 & 5.93 & 68.76 & 85.05 & 45.67 & 16.15 & 29.0 \\
+ & WaveMem-FSAD (Ours) & 1.00 & 11.87 & 69.32 & 83.07 & 44.82 & 16.34 & 16.7 \\
+\cmidrule(lr){2-9}
+ & MR-FAG + k-Center & 0.05 & 0.59 & 59.36 & 77.18 & 33.94 & 11.36 & 84.8 \\
+ & MR-FAG + k-Center & 0.10 & 1.19 & 61.53 & 80.41 & 37.39 & 13.52 & 68.5 \\
+ & MR-FAG + k-Center & 0.15 & 1.78 & 61.72 & 81.82 & 40.25 & 12.81 & 57.4 \\
+ & MR-FAG + k-Center & 0.25 & 2.97 & 62.72 & 83.58 & 43.40 & 13.13 & 44.6 \\
+ & MR-FAG + k-Center & 0.50 & 5.93 & 66.36 & 84.63 & 44.92 & 15.80 & 28.1 \\
+ & MR-FAG + k-Center & 1.00 & 11.87 & 68.44 & 82.55 & 44.24 & 16.06 & 16.6 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

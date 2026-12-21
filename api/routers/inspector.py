@@ -26,6 +26,7 @@ from api.services.inference import (
     get_demo_samples_response,
     get_session_detector,
     get_v3_detector,
+    inspect_v3_cached,
     load_checkpoint_session,
     load_image_upload_tensor,
     load_sample_tensor,
@@ -122,6 +123,7 @@ def inspect_v3(
     if not has_file and clean_sample_id is not None:
         # Validate sample_id before paying checkpoint load cost.
         load_sample_tensor(clean_sample_id, 14)
+        return inspect_v3_cached(dataset_key, category, clean_sample_id, stress_mode)
 
     detector = get_v3_detector(dataset_key, category)
     query_tensor, query_label = _resolve_query_input(detector.cfg.image_size, sample_id, file)

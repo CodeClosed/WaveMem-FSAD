@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+import threading
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -64,6 +65,11 @@ def create_app() -> FastAPI:
 
     app.include_router(inspector.router)
     app.include_router(benchmarks.router)
+
+    if os.environ.get("WAVEMEM_WARMUP") == "1":
+        from api.services.inference import warmup_default_v3
+
+        threading.Thread(target=warmup_default_v3, daemon=True, name="wavemem-warmup").start()
 
     index_html = FRONTEND_DIST / "index.html"
     if index_html.is_file():

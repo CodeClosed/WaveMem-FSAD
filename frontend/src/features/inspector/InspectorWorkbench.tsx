@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AlertCircle, RefreshCw, X } from 'lucide-react';
+import { AlertCircle, Loader2, RefreshCw, X } from 'lucide-react';
 import { Button, Card, Skeleton } from '../../components';
 import { LocalizationCanvas } from '../canvas/LocalizationCanvas';
 import {
@@ -599,26 +599,45 @@ export function InspectorWorkbench({
           </div>
         ) : null}
 
-        <KpiStrip result={result} threshold={threshold} loading={inspectLoading || !bootstrapped} />
+        <KpiStrip result={result} threshold={threshold} loading={!result && (inspectLoading || !bootstrapped)} />
 
         {/* Localization Canvas */}
-        <section aria-label="Anomaly localization canvas">
+        <section aria-label="Anomaly localization canvas" className="relative">
           {result ? (
-            <LocalizationCanvas
-              queryPngB64={result.query_png_b64}
-              pixelMap={result.pixel_map}
-              spatialMap={result.spatial_map}
-              freqMap={result.freq_map}
-              threshold={threshold}
-              opacity={opacity}
-              showBinaryMask={showBinaryMask}
-              queryLabel={result.query_label}
-              stressMode={result.stress_mode}
-            />
+            <>
+              {inspectLoading ? (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="mb-2 flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--status-info-border)] bg-[var(--status-info-soft)] px-3 py-1.5 text-[12px] font-medium text-[var(--accent-primary)]"
+                >
+                  <Loader2 className="h-3.5 w-3.5 animate-spin shrink-0" aria-hidden="true" />
+                  <span>Updating inspection map on server…</span>
+                </div>
+              ) : null}
+              <LocalizationCanvas
+                queryPngB64={result.query_png_b64}
+                pixelMap={result.pixel_map}
+                spatialMap={result.spatial_map}
+                freqMap={result.freq_map}
+                threshold={threshold}
+                opacity={opacity}
+                showBinaryMask={showBinaryMask}
+                queryLabel={result.query_label}
+                stressMode={result.stress_mode}
+              />
+            </>
           ) : inspectLoading || !bootstrapped ? (
             <Card padding="sm" className="flex h-[320px] flex-col justify-between">
-              <div className="flex items-center justify-between">
-                <Skeleton height={16} width={180} />
+              <div
+                role="status"
+                aria-live="polite"
+                className="flex flex-wrap items-center justify-between gap-2"
+              >
+                <div className="flex items-center gap-2 text-[12px] font-medium text-[var(--accent-primary)]">
+                  <Loader2 className="h-3.5 w-3.5 animate-spin shrink-0" aria-hidden="true" />
+                  <span>Running WaveMem-FSAD inference on server… (first CPU pass takes ~4–9s)</span>
+                </div>
                 <Skeleton height={24} width={120} />
               </div>
               <div className="grid flex-1 grid-cols-2 gap-2.5 pt-3 lg:grid-cols-4">

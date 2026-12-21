@@ -51,5 +51,10 @@ RUN curl -fsSL "$ASSETS_URL" | tar -xz -C /app
 # Pre-cache DINOv2 ViT-S/14 weights for fast cold starts
 RUN python -c "import timm; timm.create_model('vit_small_patch14_dinov2.lvd142m', pretrained=True)"
 
+# Disable runtime Hugging Face network checks, cap cache for 1 GB RAM, and warm default sample
+ENV HF_HUB_OFFLINE=1 \
+    WAVEMEM_V3_CACHE_SIZE=2 \
+    WAVEMEM_WARMUP=1
+
 EXPOSE 8000
 CMD ["sh", "-c", "exec uvicorn api.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

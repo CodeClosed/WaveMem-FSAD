@@ -3,6 +3,7 @@ from __future__ import annotations
 import base64
 from collections import OrderedDict
 import io
+import os
 from pathlib import Path
 import tempfile
 import threading
@@ -84,7 +85,9 @@ class BoundedLRUCache(Generic[K, V]):
         return value
 
 
-v3_detector_cache: BoundedLRUCache[tuple[str, str], WaveMemFSAD] = BoundedLRUCache(max_size=4)
+_V3_CACHE_SIZE = max(1, int(os.environ.get("WAVEMEM_V3_CACHE_SIZE", "4")))
+v3_detector_cache: BoundedLRUCache[tuple[str, str], WaveMemFSAD] = BoundedLRUCache(max_size=_V3_CACHE_SIZE)
+v3_response_cache: BoundedLRUCache[tuple[str, str, str, str], InspectResponse] = BoundedLRUCache(max_size=16)
 demo_detector_cache: BoundedLRUCache[tuple[str, str, int], WaveMemFSAD] = BoundedLRUCache(max_size=6)
 session_detector_cache: BoundedLRUCache[str, WaveMemFSAD] = BoundedLRUCache(max_size=8)
 
@@ -417,3 +420,38 @@ def enroll_session(
         retained_patches=int(detector.memory_stats.get("retained_patches", 0)),
         mean_subband_gates=mean_gates,
     )
+
+
+def inspect_v3_cached(
+    dataset_key: str,
+    category: str,
+    sample_id: str,
+    stress_mode: str,
+) -> InspectResponse:
+    cache_key = (dataset_key, category, sample_id, stress_mode)
+    cached = v3_response_cache.get(cache_key)
+    if cached is not None:
+        return cached
+    detector = get_v3_detector(dataset_key, category)
+    query_tensor, query_label = load_sample_tensor(sample_id, detector.cfg.image_size)
+    response = run_inspection(
+        detector,
+        query_tensor,
+        stress_mode,
+        f"{dataset_key} / {category} — {query_label}",
+    )
+    v3_response_cache.put(cache_key, response)
+    return response
+
+
+def warmup_default_v3() -> None:
+    """Pre-warm the default landing checkpoint + sample so first load is instant."""
+    try:
+        if resolve_v3_checkpoint("mvtec", "bottle") is None:
+            return
+        if resolve_sample_entry("bottle_defect_broken_large") is None:
+            return
+        inspect_v3_cached("mvtec", "bottle", "bottle_defect_broken_large", "clean")
+    except Exception:
+        # Warmup is best-effort and must never break server startup
+        pass
